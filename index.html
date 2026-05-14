@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng Dẫn Sử Dụng Đồng Hồ Đo Điện Vạn Năng Fluke 289 | Viettel Networks</title>
+<meta name="description" content="Tài liệu đào tạo nội bộ hướng dẫn sử dụng đồng hồ đo điện vạn năng Fluke 289 - Tổng Công ty Mạng lưới Viettel">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #EE0033;
+    --red-dark: #C4002A;
+    --red-light: #FF1A4A;
+    --white: #FFFFFF;
+    --off-white: #F5F5F5;
+    --gray-light: #F0F0F0;
+    --gray: #E0E0E0;
+    --gray-mid: #9E9E9E;
+    --gray-dark: #444444;
+    --black: #111111;
+    --text: #1A1A1A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 3px solid var(--red);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+  }
+
+  .nav-logo-mark svg { width: 28px; height: 28px; }
+
+  .nav-brand {
+    display: flex; flex-direction: column;
+    line-height: 1;
+  }
+
+  .nav-brand-main {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--red);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .nav-brand-sub {
+    font-size: 10px;
+    color: var(--gray-mid);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-dark);
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+    text-transform: uppercase;
+  }
+
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    background: var(--red);
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 3px;
+  }
+
+  .nav-cta:hover { background: var(--red-dark); color: white !important; }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+    background: #0A0A0A;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(238,0,51,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(238,0,51,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(238,0,51,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(238,0,51,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 80px 5% 80px 8%;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(238,0,51,0.15);
+    border: 1px solid rgba(238,0,51,0.4);
+    border-radius: 2px;
+    padding: 6px 14px;
+    margin-bottom: 32px;
+  }
+
+  .hero-badge span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FF4466;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(40px, 5vw, 68px);
+    color: white;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 .accent { color: var(--red); }
+
+  .hero-model {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .hero-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.6);
+    padding: 5px 12px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero-btns {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 2px solid var(--red);
+  }
+
+  .btn-primary:hover {
+    background: var(--red-light);
+    border-color: var(--red-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(238,0,51,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+
+  .btn-secondary:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero-visual {
+    position: relative; z-index: 2;
+    padding: 60px 8% 60px 4%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hero-device-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .hero-device-bg {
+    position: absolute;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(238,0,51,0.2) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(40px);
+    border-radius: 50%;
+  }
+
+  .hero-device-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    position: relative;
+  }
+
+  .device-icon {
+    width: 120px; height: 120px; margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .device-icon svg { width: 100%; height: 100%; }
+
+  .hero-specs-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .hero-spec-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+
+  .hero-spec-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .hero-spec-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.5px;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.3);
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .hero-scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(238,0,51,0.6), transparent);
+    animation: scrollDown 2s infinite;
+  }
+
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 5%; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .section-label-line {
+    width: 32px; height: 3px; background: var(--red);
+    border-radius: 2px;
+  }
+
+  .section-label span {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--red);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 16px;
+  }
+
+  .section-title .red { color: var(--red); }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--gray-dark);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* ── OVERVIEW SECTION ── */
+  .overview {
+    background: var(--off-white);
+    border-top: 4px solid var(--red);
+  }
+
+  .overview-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 28px;
+    font-size: 14px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+  }
+
+  .spec-table thead tr {
+    background: var(--red);
+    color: white;
+  }
+
+  .spec-table th {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .spec-table th:not(:first-child) { text-align: center; }
+
+  .spec-table tbody tr {
+    border-bottom: 1px solid var(--gray);
+    transition: background 0.15s;
+  }
+
+  .spec-table tbody tr:hover { background: rgba(238,0,51,0.04); }
+
+  .spec-table tbody tr:nth-child(even) { background: rgba(0,0,0,0.02); }
+  .spec-table tbody tr:nth-child(even):hover { background: rgba(238,0,51,0.04); }
+
+  .spec-table td {
+    padding: 12px 16px;
+    color: var(--text);
+  }
+
+  .spec-table td:first-child { font-weight: 700; color: var(--black); }
+  .spec-table td:not(:first-child) { text-align: center; color: var(--gray-dark); }
+
+  .spec-table .full-span {
+    text-align: center !important;
+    font-style: italic;
+    color: var(--gray-dark);
+  }
+
+  .spec-table .highlight-cell {
+    color: var(--red) !important;
+    font-weight: 700;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    background: white;
+    max-width: 100%;
+  }
+
+  .features-inner { max-width: 1200px; margin: 0 auto; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .feature-card {
+    background: var(--off-white);
+    border: 1px solid var(--gray);
+    border-radius: 8px;
+    padding: 24px 20px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(238,0,51,0.3);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    transform: translateY(-3px);
+  }
+
+  .feature-card:hover::before { transform: scaleX(1); }
+
+  .feature-icon {
+    width: 48px; height: 48px;
+    background: rgba(238,0,51,0.08);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .feature-icon svg { width: 24px; height: 24px; stroke: var(--red); }
+
+  .feature-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--black);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .feature-desc {
+    font-size: 13px;
+    color: var(--gray-dark);
+    line-height: 1.6;
+  }
+
+  /* ── INTERFACE ── */
+  .interface {
+    background: #0A0A0A;
+    color: white;
+  }
+
+  .interface-inner { max-width: 1200px; margin: 0 auto; }
+
+  .interface .section-title { color: white; }
+  .interface .section-desc { color: rgba(255,255,255,0.6); }
+
+  .interface-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    margin-top: 48px;
+  }
+
+  .interface-panel {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .interface-panel-header {
+    background: rgba(238,0,51,0.15);
+    border-bottom: 1px solid rgba(238,0,51,0.3);
+    padding: 14px 20px;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #FF4466;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .interface-panel-body { padding: 20px; }
+
+  .btn-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .btn-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px;
+    transition: background 0.15s;
+  }
+
+  .btn-item:hover { background: rgba(255,255,255,0.06); }
+
+  .btn-key {
+    width: 32px; height: 32px;
+    background: var(--red);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: white;
+    flex-shrink: 0;
+    letter-spacing: 0;
+  }
+
+  .btn-item-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.3; }
+
+  .switch-table { width: 100%; }
+
+  .switch-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .switch-row:last-child { border-bottom: none; }
+
+  .switch-pos {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--red);
+    width: 40px;
+    flex-shrink: 0;
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .switch-desc { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.4; }
+
+  /* ── PORTS ── */
+  .ports {
+    background: white;
+  }
+
+  .ports-inner { max-width: 1200px; margin: 0 auto; }
+
+  .ports-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    margin-top: 40px 0 48px;
+  }
+
+  .port-card {
+    border: 2px solid var(--gray);
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .port-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 4px 20px rgba(238,0,51,0.1);
+  }
+
+  .port-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .port-name { font-weight: 700; font-size: 13px; color: var(--black); margin-bottom: 8px; }
+  .port-desc { font-size: 12px; color: var(--gray-dark); line-height: 1.5; }
+
+  .lcd-section { margin-top: 48px; }
+
+  .lcd-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--red);
+  }
+
+  .lcd-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+
+  .lcd-item {
+    background: var(--off-white);
+    border-radius: 6px;
+    padding: 14px;
+    border-left: 3px solid var(--red);
+  }
+
+  .lcd-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .lcd-name { font-weight: 700; font-size: 12px; color: var(--black); margin-bottom: 4px; }
+  .lcd-desc { font-size: 11px; color: var(--gray-dark); line-height: 1.4; }
+
+  /* ── SAFETY ── */
+  .safety {
+    background: var(--off-white);
+  }
+
+  .safety-inner { max-width: 1200px; margin: 0 auto; }
+
+  .safety-alert {
+    background: white;
+    border: 2px solid var(--red);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+
+  .safety-alert-icon {
+    width: 48px; height: 48px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+
+  .safety-alert-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+
+  .safety-rules {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    list-style: none;
+  }
+
+  .safety-rules li {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+
+  .safety-rules li::before {
+    content: '▶';
+    color: var(--red);
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .startup-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  }
+
+  .startup-card {
+    background: white;
+    border-radius: 10px;
+    padding: 28px;
+    border: 1px solid var(--gray);
+  }
+
+  .startup-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .startup-card-title svg { width: 20px; height: 20px; stroke: var(--red); }
+
+  .startup-steps {
+    display: flex; gap: 0;
+    margin-top: 16px;
+  }
+
+  .startup-step {
+    flex: 1;
+    background: var(--red);
+    color: white;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .startup-step:not(:last-child)::after {
+    content: '';
+    position: absolute; right: -10px; top: 0; bottom: 0;
+    width: 0; height: 0;
+    border-top: 22px solid transparent;
+    border-bottom: 22px solid transparent;
+    border-left: 10px solid var(--red);
+    z-index: 1;
+  }
+
+  .startup-step:not(:first-child) { margin-left: 4px; }
+
+  .startup-step strong { display: block; font-size: 10px; opacity: 0.7; margin-bottom: 2px; }
+
+  /* ── MEASUREMENTS ── */
+  .measurements {
+    background: white;
+  }
+
+  .measurements-inner { max-width: 1200px; margin: 0 auto; }
+
+  .meas-list { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+
+  .meas-card {
+    background: var(--off-white);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--gray);
+    transition: box-shadow 0.2s;
+  }
+
+  .meas-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+
+  .meas-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 24px;
+    background: white;
+    border-bottom: 1px solid var(--gray);
+    cursor: pointer;
+  }
+
+  .meas-num {
+    width: 36px; height: 36px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .meas-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--black);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .meas-symbol {
+    margin-left: auto;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--red);
+    opacity: 0.5;
+  }
+
+  .meas-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 20px 24px;
+    gap: 12px;
+  }
+
+  .meas-step {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  .meas-step-num {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--red);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .meas-step-text {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .meas-step-text strong { color: var(--red); font-weight: 700; }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--red);
+    padding: 80px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 50% 100% at 50% -20%, rgba(255,255,255,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-final-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+  .cta-final h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 60px);
+    color: white;
+    text-transform: uppercase;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+
+  .cta-final p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-white {
+    background: white;
+    color: var(--red);
+    padding: 14px 36px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .btn-white:hover {
+    background: var(--black);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .btn-outline-white {
+    background: transparent;
+    color: white;
+    padding: 14px 36px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 2px solid rgba(255,255,255,0.5);
+    transition: all 0.2s;
+  }
+
+  .btn-outline-white:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    color: rgba(255,255,255,0.5);
+    padding: 40px 5%;
+  }
+
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .footer-logo-mark {
+    width: 32px; height: 32px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 3px;
+  }
+
+  .footer-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .footer-doc {
+    font-size: 12px;
+    text-align: right;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    height: 3px;
+    background: transparent;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--red);
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .ports-grid { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .hero-content { padding: 60px 5% 40px; }
+    .hero-visual { padding: 20px 5% 60px; }
+    .hero-scroll { display: none; }
+
+    .overview-inner { grid-template-columns: 1fr; gap: 32px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .interface-grid { grid-template-columns: 1fr; }
+    .ports-grid { grid-template-columns: repeat(2, 1fr); margin-top: 40px; }
+    .lcd-grid { grid-template-columns: 1fr 1fr; }
+    .startup-grid { grid-template-columns: 1fr; }
+    .meas-steps { grid-template-columns: repeat(2, 1fr); }
+    .startup-steps { flex-direction: column; gap: 4px; }
+    .startup-step::after { display: none; }
+    .safety-rules { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-doc { text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    section { padding: 60px 4%; }
+    .ports-grid { grid-template-columns: 1fr 1fr; }
+    .lcd-grid { grid-template-columns: 1fr; }
+    .meas-steps { grid-template-columns: 1fr; }
+    .hero-specs-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 14L10 8L16 14L22 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 20L10 14L16 20L22 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="nav-brand">
+      <span class="nav-brand-main">Viettel Networks</span>
+      <span class="nav-brand-sub">Tài liệu đào tạo nội bộ</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#overview">Tổng quan</a></li>
+    <li><a href="#features">Tính năng</a></li>
+    <li><a href="#interface">Giao diện</a></li>
+    <li><a href="#safety">An toàn</a></li>
+    <li><a href="#measurements">Hướng dẫn đo</a></li>
+    <li><a href="#cta" class="nav-cta">Tải tài liệu</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-grid-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Tài liệu đào tạo nội bộ · Kỹ thuật viên vận hành</span>
+    </div>
+
+    <h1>HƯỚNG DẪN<br>SỬ DỤNG<br><span class="accent">ĐỒNG HỒ ĐO</span><br>ĐIỆN VẠN NĂNG</h1>
+    <span class="hero-model">FLUKE 289</span>
+
+    <p class="hero-desc">Công cụ đo điện áp, dòng điện, điện trở, điện dung, tần số và nhiệt độ với độ chính xác cao — cho phép ghi dữ liệu, lưu trữ và phân tích chuyên nghiệp.</p>
+
+    <div class="hero-tags">
+      <span class="hero-tag">50 mV – 1000 V</span>
+      <span class="hero-tag">50.000 Count</span>
+      <span class="hero-tag">Ghi &gt;200 giờ</span>
+      <span class="hero-tag">−200°C → +1350°C</span>
+    </div>
+
+    <div class="hero-btns">
+      <a href="#overview" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Xem hướng dẫn
+      </a>
+      <a href="#measurements" class="btn-secondary">Thực hành ngay</a>
+    </div>
+
+    <div class="hero-specs-grid" style="margin-top:48px;">
+      <div class="hero-spec-item">
+        <div class="hero-spec-label">Điện áp DC</div>
+        <div class="hero-spec-value">±0.025%</div>
+      </div>
+      <div class="hero-spec-item">
+        <div class="hero-spec-label">Điện áp AC</div>
+        <div class="hero-spec-value">±0.4%</div>
+      </div>
+      <div class="hero-spec-item">
+        <div class="hero-spec-label">Dòng DC</div>
+        <div class="hero-spec-value">±0.15%</div>
+      </div>
+      <div class="hero-spec-item">
+        <div class="hero-spec-label">Điện trở</div>
+        <div class="hero-spec-value">500 MΩ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-device-wrap">
+      <div class="hero-device-bg"></div>
+      <div class="hero-device-card">
+        <div class="device-icon">
+          <!-- Simplified Multimeter SVG Illustration -->
+          <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="10" width="90" height="120" rx="10" fill="#2A2A2A" stroke="#444" stroke-width="1.5"/>
+            <rect x="22" y="18" width="76" height="42" rx="5" fill="#1A3A1A" stroke="#333" stroke-width="1"/>
+            <!-- LCD display lines -->
+            <rect x="28" y="24" width="60" height="8" rx="2" fill="#2ECC71" opacity="0.8"/>
+            <rect x="28" y="36" width="40" height="6" rx="2" fill="#2ECC71" opacity="0.4"/>
+            <rect x="28" y="46" width="30" height="4" rx="2" fill="#2ECC71" opacity="0.3"/>
+            <!-- Rotary dial -->
+            <circle cx="60" cy="88" r="22" fill="#333" stroke="#555" stroke-width="1.5"/>
+            <circle cx="60" cy="88" r="14" fill="#222"/>
+            <circle cx="60" cy="88" r="6" fill="#EE0033"/>
+            <!-- Dial indicator -->
+            <line x1="60" y1="75" x2="60" y2="80" stroke="#EE0033" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Softkeys -->
+            <rect x="24" y="67" width="14" height="7" rx="2" fill="#444"/>
+            <rect x="42" y="67" width="14" height="7" rx="2" fill="#444"/>
+            <rect x="60" y="67" width="14" height="7" rx="2" fill="#444"/>
+            <rect x="78" y="67" width="14" height="7" rx="2" fill="#444"/>
+            <!-- Input ports -->
+            <circle cx="32" cy="118" r="5" fill="#EE0033" stroke="#C4002A" stroke-width="1"/>
+            <circle cx="50" cy="118" r="5" fill="#555" stroke="#444" stroke-width="1"/>
+            <circle cx="70" cy="118" r="5" fill="#555" stroke="#444" stroke-width="1"/>
+            <circle cx="88" cy="118" r="5" fill="#555" stroke="#444" stroke-width="1"/>
+            <!-- Port labels -->
+            <text x="32" y="132" text-anchor="middle" fill="#888" font-size="6" font-family="monospace">A</text>
+            <text x="50" y="132" text-anchor="middle" fill="#888" font-size="5" font-family="monospace">€</text>
+            <text x="70" y="132" text-anchor="middle" fill="#888" font-size="5" font-family="monospace">COM</text>
+            <text x="88" y="132" text-anchor="middle" fill="#888" font-size="4.5" font-family="monospace">V/Ω</text>
+          </svg>
+        </div>
+        <div style="text-align:center; color:rgba(255,255,255,0.5); font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase;">FLUKE 289</div>
+        <div style="text-align:center; color:var(--red); font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-top:4px;">True RMS Multimeter</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Cuộn xuống</span>
+  </div>
+</section>
+
+<!-- ── OVERVIEW ── -->
+<section class="overview" id="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Phần I — Giới thiệu</span>
+      </div>
+      <h2 class="section-title">GIỚI THIỆU CHUNG &<br><span class="red">THÔNG SỐ KỸ THUẬT</span></h2>
+      <p class="section-desc">Đồng hồ đo điện vạn năng <strong>Fluke 289</strong> là công cụ đo điện áp, dòng điện, điện trở, điện dung, tần số và nhiệt độ với độ chính xác cao, cho phép ghi dữ liệu, lưu trữ và phân tích từng số đo hoặc chuỗi phép đo — phục vụ tạo báo cáo chuyên nghiệp hiển thị trên màn hình LCD.</p>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th>Thông số</th>
+            <th>Dải đo</th>
+            <th>Độ chính xác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>DCV</td>
+            <td>50 mV – 1 000 V</td>
+            <td class="highlight-cell">±0,025 %</td>
+          </tr>
+          <tr>
+            <td>ACV</td>
+            <td>50 mV – 1 000 V</td>
+            <td class="highlight-cell">±0,4 %</td>
+          </tr>
+          <tr>
+            <td>DCA</td>
+            <td>500 μA – 10 A</td>
+            <td class="highlight-cell">±0,15 %</td>
+          </tr>
+          <tr>
+            <td>ACA</td>
+            <td>500 μA – 10 A</td>
+            <td class="highlight-cell">±0,7 %</td>
+          </tr>
+          <tr>
+            <td>Điện trở</td>
+            <td colspan="2" class="full-span">50 Ω – 500 MΩ</td>
+          </tr>
+          <tr>
+            <td>Điện dung</td>
+            <td colspan="2" class="full-span">1 nF – 100 mF</td>
+          </tr>
+          <tr>
+            <td>Tần số</td>
+            <td colspan="2" class="full-span">99,999 Hz – 999,99 kHz</td>
+          </tr>
+          <tr>
+            <td>Nhiệt độ</td>
+            <td colspan="2" class="full-span">−200 °C đến +1 350 °C</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="reveal">
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Phần I — Tính năng</span>
+      </div>
+      <h2 class="section-title">CÁC TÍNH NĂNG <span class="red">CHÍNH</span></h2>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <div class="feature-title">Màn hình ¼ VGA, 50.000 Count</div>
+        <div class="feature-desc">Đèn nền trắng — nhiều nhóm thông tin đo lường hiển thị đồng thời trên màn hình LCD lớn.</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <div class="feature-title">Ghi dữ liệu liên tục &gt;200 giờ</div>
+        <div class="feature-desc">Ghi nhiều phiên hoặc ghi dữ liệu liên tục hơn 200 giờ không ngắt quãng.</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+          </svg>
+        </div>
+        <div class="feature-title">Nút i-info tích hợp</div>
+        <div class="feature-desc">Màn hình trợ giúp tích hợp: chọn chức năng và nhấn nút "i" để xem hướng dẫn nhanh.</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="feature-title">Real Time Clock</div>
+        <div class="feature-desc">Tự động gắn thời gian thực cho từng số đo đã lưu — tiện lợi cho báo cáo.</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div class="feature-title">Lấy giá trị đỉnh 250 μs</div>
+        <div class="feature-desc">Ghi lại điện áp quá độ chỉ trong 250 μs — không bỏ sót xung điện ngắn.</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/>
+          </svg>
+        </div>
+        <div class="feature-title">Giao diện đa ngôn ngữ</div>
+        <div class="feature-desc">Phím mềm và nút cuộn truy cập dễ dàng các chức năng phụ, hỗ trợ nhiều ngôn ngữ.</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/>
+          </svg>
+        </div>
+        <div class="feature-title">Que đo & kẹp cá sấu cao cấp</div>
+        <div class="feature-desc">Bộ que đo và kẹp cá sấu cao cấp đi kèm — đảm bảo tiếp xúc tốt và an toàn.</div>
+      </div>
+
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div class="feature-title">FlukeView Forms</div>
+        <div class="feature-desc">Phần mềm (tuỳ chọn) ghi, lưu trữ, phân tích và chuyển đổi dữ liệu thành tài liệu chuyên nghiệp.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INTERFACE ── -->
+<section class="interface" id="interface">
+  <div class="interface-inner">
+    <div class="reveal">
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Phần I — Tổng quan thiết bị</span>
+      </div>
+      <h2 class="section-title">GIAO DIỆN &<br><span class="red">PHÍM CHỨC NĂNG</span></h2>
+      <p class="section-desc">14 nút mặt trước và công tắc xoay với 9 vị trí chức năng chính giúp vận hành linh hoạt và chính xác.</p>
+    </div>
+
+    <div class="interface-grid">
+      <div class="interface-panel reveal reveal-delay-1">
+        <div class="interface-panel-header">B. Các phím chức năng (14 nút mặt trước)</div>
+        <div class="interface-panel-body">
+          <ul class="btn-list">
+            <li class="btn-item">
+              <span class="btn-key" style="font-size:18px;">⏻</span>
+              <span class="btn-item-text">Bật / Tắt đồng hồ</span>
+            </li>
+            <li class="btn-item">
+              <span class="btn-key">123</span>
+              <span class="btn-item-text">Chọn chức năng phụ và chế độ liên quan đến công tắc xoay</span>
+            </li>
+            <li class="btn-item">
+              <span class="btn-key">↑↓</span>
+              <span class="btn-item-text">Nút con trỏ — chọn mục trong menu, điều chỉnh độ tương phản</span>
+            </li>
+            <li class="btn-item">
+              <span class="btn-key">H</span>
+              <span class="btn-item-text">Đóng băng màn hình hiện tại và cho phép lưu</span>
+            </li>
+            <li class="btn-item">
+              <span class="btn-key">R</span>
+              <span class="btn-item-text">Chuyển chế độ phạm vi thủ công → tự động (nhấn giữ 1 giây)</span>
+            </li>
+            <li class="btn-item">
+              <span class="btn-key">M</span>
+              <span class="btn-item-text">Bắt đầu / Dừng ghi Min Max</span>
+            </li>
+            <li class="btn-item">
+              <span class="btn-key">I</span>
+              <span class="btn-item-text">Hiển thị thông tin về chức năng hiện tại tại thời điểm nhấn</span>
+            </li>
+            <li class="btn-item">
+              <span class="btn-key">G</span>
+              <span class="btn-item-text">Chuyển đổi đèn nền: Tắt → Thấp → Cao</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="interface-panel reveal reveal-delay-2">
+        <div class="interface-panel-header">C. Công tắc xoay — chức năng chính</div>
+        <div class="interface-panel-body">
+          <div class="switch-table">
+            <div class="switch-row">
+              <span class="switch-pos">L</span>
+              <span class="switch-desc"><strong>LoZ</strong> — Đo điện áp AC với trở kháng đầu vào thấp</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">V</span>
+              <span class="switch-desc">Đo điện áp xoay chiều (AC)</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">T</span>
+              <span class="switch-desc">Đo millivolt AC</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">U</span>
+              <span class="switch-desc">Đo điện áp DC và AC+DC</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">N</span>
+              <span class="switch-desc">DC millivolts, AC+DC millivolt và nhiệt độ</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">S</span>
+              <span class="switch-desc">Đo điện trở, liên tục và độ dẫn</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">P</span>
+              <span class="switch-desc">Kiểm tra Diode và đo điện dung</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">A</span>
+              <span class="switch-desc">Đo AC, DC, AC+DC và milliamps</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">X</span>
+              <span class="switch-desc">Đo microampere AC, DC, AC+DC lên đến 5 000 μA</span>
+            </div>
+            <div class="switch-row">
+              <span class="switch-pos">Y</span>
+              <span class="switch-desc">Đo điện trở — dải 50 Ω</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTS ── -->
+<section class="ports" id="ports">
+  <div class="ports-inner">
+    <div class="reveal">
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Phần I — Tổng quan thiết bị</span>
+      </div>
+      <h2 class="section-title">CỔNG ĐẦU VÀO &<br><span class="red">MÀN HÌNH LCD</span></h2>
+    </div>
+
+    <div class="ports-grid" style="margin-top:40px;">
+      <div class="port-card reveal reveal-delay-1">
+        <div class="port-label">A</div>
+        <div class="port-name">Cổng dòng điện lớn</div>
+        <div class="port-desc">Đầu vào 0–10 A; tần số và chu kỳ (quá tải 20 VA/30 s, nghỉ 10 phút)</div>
+      </div>
+      <div class="port-card reveal reveal-delay-2">
+        <div class="port-label">€</div>
+        <div class="port-name">Cổng dòng nhỏ</div>
+        <div class="port-desc">Đầu vào 0–400 mA; tần số và chu kỳ</div>
+      </div>
+      <div class="port-card reveal reveal-delay-3">
+        <div class="port-label">COM</div>
+        <div class="port-name">Chân chung</div>
+        <div class="port-desc">Chân cắm trung tính cho mọi phép đo</div>
+      </div>
+      <div class="port-card reveal reveal-delay-4">
+        <div class="port-label">V/Ω</div>
+        <div class="port-name">Đa năng</div>
+        <div class="port-desc">Đầu vào: điện áp, điện trở, diode, điện dung, tần số, nhiệt độ</div>
+      </div>
+    </div>
+
+    <div class="lcd-section reveal">
+      <div class="lcd-title">A. Các chỉ báo màn hình LCD (16 vùng)</div>
+      <div class="lcd-grid">
+        <div class="lcd-item">
+          <div class="lcd-num">1</div>
+          <div class="lcd-name">Nhãn phím mềm</div>
+          <div class="lcd-desc">Chức năng của nút ngay bên dưới nhãn</div>
+        </div>
+        <div class="lcd-item">
+          <div class="lcd-num">2</div>
+          <div class="lcd-name">Thanh biểu đồ</div>
+          <div class="lcd-desc">Tín hiệu tương tự của đầu vào</div>
+        </div>
+        <div class="lcd-item">
+          <div class="lcd-num">3</div>
+          <div class="lcd-name">Mối quan hệ</div>
+          <div class="lcd-desc">Giá trị hiện tại so với giá trị tham chiếu</div>
+        </div>
+        <div class="lcd-item">
+          <div class="lcd-num">5</div>
+          <div class="lcd-name">Tia chớp</div>
+          <div class="lcd-desc">Cảnh báo điện áp nguy hiểm tại đầu vào</div>
+        </div>
+        <div class="lcd-item">
+          <div class="lcd-num">7</div>
+          <div class="lcd-name">Mức pin</div>
+          <div class="lcd-desc">Mức sạc của 6 pin AA</div>
+        </div>
+        <div class="lcd-item">
+          <div class="lcd-num">8</div>
+          <div class="lcd-name">Thời gian</div>
+          <div class="lcd-desc">Đồng hồ thời gian thực tích hợp</div>
+        </div>
+        <div class="lcd-item">
+          <div class="lcd-num">13</div>
+          <div class="lcd-name">Đơn vị</div>
+          <div class="lcd-desc">Đơn vị đo lường hiện tại (V, A, Ω...)</div>
+        </div>
+        <div class="lcd-item">
+          <div class="lcd-num">15</div>
+          <div class="lcd-name">Chỉ báo phạm vi</div>
+          <div class="lcd-desc">Chế độ tự động (Auto) hoặc thủ công (Manual)</div>
+        </div>
+        <div class="lcd-item">
+          <div class="lcd-num">16</div>
+          <div class="lcd-name">Màn hình phụ</div>
+          <div class="lcd-desc">Thông tin đo lường thứ cấp bổ sung</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAFETY ── -->
+<section class="safety" id="safety">
+  <div class="safety-inner">
+    <div class="reveal">
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Phần II — Hướng dẫn sử dụng</span>
+      </div>
+      <h2 class="section-title">QUY TẮC AN TOÀN &<br><span class="red">CHUẨN BỊ THIẾT BỊ</span></h2>
+    </div>
+
+    <div class="safety-alert reveal">
+      <div class="safety-alert-icon">⚠️</div>
+      <div>
+        <div class="safety-alert-title">⚠ Quy tắc an toàn bắt buộc</div>
+        <ul class="safety-rules">
+          <li>Tháo rời pin ra khỏi thiết bị khi không còn sử dụng</li>
+          <li>Sạc pin ở chế độ máy Fluke 289 không hoạt động</li>
+          <li>KHÔNG kết nối cặp nhiệt điện với các mạch điện có điện áp</li>
+          <li>Ngắt kết nối nguồn và xả tụ điện cao áp trước khi đo điện trở / điện dung</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="startup-grid">
+      <div class="startup-card reveal reveal-delay-1">
+        <div class="startup-card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          Chuẩn bị &amp; Khởi động
+        </div>
+        <p style="font-size:13px; color:var(--gray-dark); line-height:1.7;">
+          Sạc đầy pin trong vòng <strong>02 giờ</strong> trước khi sử dụng. Gắn pin vào thiết bị để tiến hành các bài đo.<br><br>
+          <strong>Kiểm tra mặt sau đồng hồ:</strong> mở nắp bảo vệ, dùng tua vít 2 cạnh xoay vít định vị theo chiều kim đồng hồ để thay pin.<br><br>
+          Sau khi lắp pin, nhấn nút nguồn <strong>On/Off</strong> để kiểm tra tính hoạt động của đồng hồ.
+        </p>
+      </div>
+
+      <div class="startup-card reveal reveal-delay-2">
+        <div class="startup-card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Thao tác khởi động nhanh
+        </div>
+        <div class="startup-steps">
+          <div class="startup-step">
+            <strong>Bước 1</strong>
+            Mở nắp đồng hồ
+          </div>
+          <div class="startup-step">
+            <strong>Bước 2</strong>
+            Nhấn On/Off để bật nguồn
+          </div>
+          <div class="startup-step">
+            <strong>Bước 3</strong>
+            Điều chỉnh công tắc xoay về chức năng cần đo
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MEASUREMENTS ── -->
+<section class="measurements" id="measurements">
+  <div class="measurements-inner">
+    <div class="reveal">
+      <div class="section-label">
+        <div class="section-label-line"></div>
+        <span>Phần III — Thực hành</span>
+      </div>
+      <h2 class="section-title">HƯỚNG DẪN THỰC HÀNH<br><span class="red">CÁC BÀI ĐO</span></h2>
+      <p class="section-desc">5 bài đo cơ bản cho kỹ thuật viên vận hành — mỗi bài thực hiện theo 4 bước chuẩn xác.</p>
+    </div>
+
+    <div class="meas-list">
+
+      <div class="meas-card reveal">
+        <div class="meas-header">
+          <div class="meas-num">1</div>
+          <div class="meas-name">Đo điện áp xoay chiều (AC)</div>
+          <div class="meas-symbol">∿V</div>
+        </div>
+        <div class="meas-steps">
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 1</span>
+            <span class="meas-step-text">Bật nguồn; cắm kìm đo vào cổng <strong>COM</strong> và <strong>V</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 2</span>
+            <span class="meas-step-text">Chuyển công tắc xoay về vị trí <strong>"V" xoay chiều</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 3</span>
+            <span class="meas-step-text">Kết nối kim đo với nguồn điện xoay chiều cần đo</span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 4</span>
+            <span class="meas-step-text">Đọc giá trị điện áp trên màn hình <strong>LCD</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meas-card reveal">
+        <div class="meas-header">
+          <div class="meas-num">2</div>
+          <div class="meas-name">Đo điện áp một chiều (DC)</div>
+          <div class="meas-symbol">⎓V</div>
+        </div>
+        <div class="meas-steps">
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 1</span>
+            <span class="meas-step-text">Bật nguồn; cắm kìm đo vào cổng <strong>COM</strong> và <strong>V</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 2</span>
+            <span class="meas-step-text">Chuyển công tắc với nguồn điện một xoay về vị trí <strong>"V" một chiều</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 3</span>
+            <span class="meas-step-text">Kết nối kim đo với nguồn điện DC cần đo</span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 4</span>
+            <span class="meas-step-text">Đọc giá trị điện áp trên màn hình <strong>LCD</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meas-card reveal">
+        <div class="meas-header">
+          <div class="meas-num">3</div>
+          <div class="meas-name">Đo nhiệt độ</div>
+          <div class="meas-symbol">🌡</div>
+        </div>
+        <div class="meas-steps">
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 1</span>
+            <span class="meas-step-text">Bật nguồn; cắm đầu đo nhiệt độ <strong>Type K (80BK-A)</strong> vào cổng <strong>COM</strong> và <strong>V</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 2</span>
+            <span class="meas-step-text">Chuyển công tắc xoay về vị trí <strong>"mV" nhiệt kế</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 3</span>
+            <span class="meas-step-text">Đặt đầu đo vào nguồn nhiệt; nhấn <strong>F (°F)</strong> hoặc <strong>C (°C)</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 4</span>
+            <span class="meas-step-text">Đọc giá trị nhiệt độ trên màn hình <strong>LCD</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meas-card reveal">
+        <div class="meas-header">
+          <div class="meas-num">4</div>
+          <div class="meas-name">Đo điện trở</div>
+          <div class="meas-symbol">Ω</div>
+        </div>
+        <div class="meas-steps">
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 1</span>
+            <span class="meas-step-text">Ngắt nguồn &amp; xả tụ điện; cắm kìm vào <strong>COM</strong> và <strong>V</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 2</span>
+            <span class="meas-step-text">Chuyển công tắc xoay về vị trí <strong>"ΩnS"</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 3</span>
+            <span class="meas-step-text">Kết nối kìm đo với linh kiện; chọn <strong>REL</strong> để hiển thị giá trị điện trở tại đầu dò</span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 4</span>
+            <span class="meas-step-text">Đọc giá trị điện trở trên màn hình <strong>LCD</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="meas-card reveal">
+        <div class="meas-header">
+          <div class="meas-num">5</div>
+          <div class="meas-name">Đo điện dung</div>
+          <div class="meas-symbol">⊣⊢</div>
+        </div>
+        <div class="meas-steps">
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 1</span>
+            <span class="meas-step-text">Ngắt nguồn &amp; xả tụ điện (kiểm tra bằng DC); cắm kìm vào <strong>COM</strong> và <strong>V</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 2</span>
+            <span class="meas-step-text">Chuyển công tắc xoay về vị trí <strong>"Điện dung"</strong></span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 3</span>
+            <span class="meas-step-text">Kết nối kìm đo với tụ điện; chọn <strong>Diode/Cap</strong> để hiển thị giá trị tại đầu dò</span>
+          </div>
+          <div class="meas-step">
+            <span class="meas-step-num">Bước 4</span>
+            <span class="meas-step-text">Đọc giá trị điện dung trên màn hình <strong>LCD</strong></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="cta-final" id="cta">
+  <div class="cta-final-inner">
+    <h2>TẢI TÀI LIỆU<br>HƯỚNG DẪN ĐẦY ĐỦ</h2>
+    <p>Tài liệu đào tạo nội bộ dành cho Kỹ thuật viên vận hành<br>Tổng Công ty Mạng lưới Viettel (VTNet)</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-white">
+        📄 Tải PDF hướng dẫn
+      </a>
+      <a href="#" class="btn-outline-white">
+        Liên hệ đào tạo
+      </a>
+    </div>
+    <p style="margin-top:28px; font-size:12px; opacity:0.6; margin-bottom:0;">
+      Tài liệu đào tạo nội bộ · Cấp độ: Kỹ thuật viên vận hành · © Viettel Networks
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-mark">
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+          <path d="M4 14L10 8L16 14L22 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 20L10 14L16 20L22 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+        </svg>
+      </div>
+      <span class="footer-brand">Viettel Networks</span>
+    </div>
+    <div class="footer-copy">
+      © 2024 Tổng Công ty Mạng lưới Viettel. Tài liệu nội bộ.
+    </div>
+    <div class="footer-doc">
+      Đồng hồ đo điện vạn năng Fluke 289<br>
+      Tài liệu đào tạo nội bộ · VTNet
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
